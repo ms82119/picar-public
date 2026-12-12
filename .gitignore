@@ -1,0 +1,11 @@
+captures/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.lgd-*
+tilt_tune_results.json
+drive_config.json
+servo_mount_config.json
+power_config.json
+.DS_Store

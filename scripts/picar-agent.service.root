@@ -1,0 +1,19 @@
+[Unit]
+Description=PiCar agent (drive, camera, WebSocket API)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=@REPO_ROOT@
+ExecStart=@REPO_ROOT@/.venv/bin/python3 -m robot_agent.main
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+Environment=PYTHONUNBUFFERED=1
+StandardOutput=append:@LOG_DIR@/picar-agent.log
+StandardError=append:@LOG_DIR@/picar-agent.log
+
+[Install]
+WantedBy=multi-user.target

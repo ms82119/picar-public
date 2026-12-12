@@ -1,0 +1,11 @@
+# Python packages (install in venv with pip).
+# GPIO on the Pi also needs apt packages — see README Setup.
+flask>=3.0
+opencv-python-headless>=4.8
+imageio-ffmpeg>=0.5
+gpiozero>=2.0
+smbus2>=0.4
+fastapi>=0.115
+uvicorn[standard]>=0.32
+websockets>=13.0
+rpi-ws281x>=5.0; platform_system == "Linux"

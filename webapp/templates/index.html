@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PiCar Camera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mark">PiCar</span>
+        <span class="sub">USB camera console</span>
+      </div>
+      <div class="meta" id="statusMeta">connecting…</div>
+    </header>
+
+    <main class="layout">
+      <section class="stage">
+        <div class="viewfinder">
+          <img id="preview" src="/api/stream" alt="Live camera preview" />
+          <div class="rec-pill hidden" id="recPill">REC</div>
+        </div>
+        <div class="controls">
+          <button type="button" class="btn primary" id="btnPhoto">Take photo</button>
+          <button type="button" class="btn" id="btnAudio">Record audio</button>
+          <button type="button" class="btn" id="btnMovie">Record movie</button>
+          <button type="button" class="btn ghost" id="btnRefresh">Refresh library</button>
+        </div>
+        <p class="hint" id="hint">Photo captures the current frame. Audio and movie use start/stop on the same button.</p>
+        <p class="toast hidden" id="toast"></p>
+
+        <section class="settings" id="settings">
+          <div class="settings-head">
+            <h2>Camera settings</h2>
+            <div class="preset-row">
+              <button type="button" class="btn tight" data-preset="car_fixed">Car fixed focus</button>
+              <button type="button" class="btn tight" data-preset="autofocus">Autofocus on</button>
+              <button type="button" class="btn tight" data-preset="manual_locked">Manual locked</button>
+              <button type="button" class="btn ghost tight" id="btnReloadControls">Reload</button>
+            </div>
+          </div>
+          <div class="settings-grid" id="settingsGrid"></div>
+        </section>
+      </section>
+
+      <aside class="library">
+        <div class="lib-head">
+          <h2>Saved media</h2>
+        </div>
+        <div class="player hidden" id="player">
+          <div class="player-body" id="playerBody"></div>
+          <button type="button" class="btn ghost tight" id="btnClosePlayer">Close</button>
+        </div>
+        <ul class="file-list" id="fileList"></ul>
+      </aside>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
